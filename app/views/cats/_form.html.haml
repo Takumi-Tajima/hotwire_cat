@@ -1,10 +1,9 @@
 = simple_form_for cat do |f|
-  = f.error_notification
-  = f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present?
-
-  .form-inputs
-    = f.input :name
-    = f.input :age
-
-  .form-actions
-    = f.button :submit
+  .row.py-2.align-items-center
+    .col-12.col-md-4.mb-2.mb-md-0.py-2
+      = f.input :name, label: false, placeholder: '名前'
+    .col-12.col-md-4.mb-2.mb-md-0.py-2
+      = f.input :age, label: false, placeholder: '年齢'
+    .col-12.col-md-4.d-flex.justify-content-md-end.gap-2
+      = f.button :submit, class: 'btn-primary'
+      = link_to 'キャンセル', cats_path, class: 'btn btn-secondary'
